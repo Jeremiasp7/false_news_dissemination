@@ -38,7 +38,7 @@ def generate_network(p: Params, rng: np.random.Generator) -> Network:
 
     m = int(n * p.avg_degree * 1.25)  # slack to compensate for ties
     source = rng.choice(n, m, p=th_out / th_out.sum())
-    internal = rng.random(m) < p.frac_internal
+    internal = rng.random(m) < p.frac_internal_edges
     destiny = np.empty(m, dtype=int)
     for c in range(k):
         for want_internal in (True, False):

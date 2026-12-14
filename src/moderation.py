@@ -22,7 +22,7 @@ def select_targets(sim) -> np.ndarray:
         return sim.rng.choice(cand, min(budget, cand.size), replace=False)
 
     if p.mod_strategy == "high_degree":
-        order = alive[np.argsort(-sim.net.out_strength[alive])]
+        order = alive[np.argsort(-sim.network.out_strength[alive])]
         return order[:budget]
 
     if p.mod_strategy == "reactive":

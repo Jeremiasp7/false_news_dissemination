@@ -24,13 +24,13 @@ def plot_summary(df, metric="final_reach", path=None):
     """
     Metric vs. delay τ, one line per strategy, one panel per modularity..
     """
-    levels = sorted(df["frac_internal"].unique())
+    levels = sorted(df["frac_internal_edges"].unique())
     fig, axes = plt.subplots(1, len(levels), figsize=(4.5 * len(levels), 4), sharey=True)
     axes = np.atleast_1d(axes)
     for ax, fi in zip(axes, levels):
-        sub = df[df["frac_internal"] == fi]
-        for strat, g in sub.groupby("strategy"):
-            m = g.groupby("tau")[metric].agg(["mean", "std", "count"])
+        sub = df[df["frac_internal_edges"] == fi]
+        for strat, g in sub.groupby("mod_strategy"):
+            m = g.groupby("mod_delay")[metric].agg(["mean", "std", "count"])
             ci = 1.96 * m["std"] / np.sqrt(m["count"])
             ax.errorbar(m.index, m["mean"], yerr=ci, marker="o", capsize=3, label=strat)
         ax.set(title=f"frac. interna = {fi}", xlabel="atraso τ")
