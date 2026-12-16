@@ -51,6 +51,9 @@ def generate_network(p: Params, rng: np.random.Generator) -> Network:
 
     keep = source != destiny
     key = np.unique(source[keep] * n + destiny[keep]) # remove duplicate edges
+    target_edges = int(n * p.avg_degree)  # make avg_degree the real mean degree
+    if key.size > target_edges:
+        key = np.sort(rng.choice(key, target_edges, replace=False))
     source, destiny = key // n, key % n
 
     # biggest strongly connected component
